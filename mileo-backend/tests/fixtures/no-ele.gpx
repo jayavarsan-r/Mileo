@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="roadclaim-tests" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>Mumbai ride no elevation</name>
+    <trkseg>
+      <trkpt lat="19.0760" lon="72.8777"><time>2026-05-20T08:00:00Z</time></trkpt>
+      <trkpt lat="19.0765" lon="72.8780"><time>2026-05-20T08:00:10Z</time></trkpt>
+      <trkpt lat="19.0770" lon="72.8783"><time>2026-05-20T08:00:20Z</time></trkpt>
+      <trkpt lat="19.0775" lon="72.8786"><time>2026-05-20T08:00:30Z</time></trkpt>
+      <trkpt lat="19.0780" lon="72.8789"><time>2026-05-20T08:00:40Z</time></trkpt>
+      <trkpt lat="19.0785" lon="72.8792"><time>2026-05-20T08:00:50Z</time></trkpt>
+      <trkpt lat="19.0790" lon="72.8795"><time>2026-05-20T08:01:00Z</time></trkpt>
+      <trkpt lat="19.0795" lon="72.8798"><time>2026-05-20T08:01:10Z</time></trkpt>
+      <trkpt lat="19.0800" lon="72.8801"><time>2026-05-20T08:01:20Z</time></trkpt>
+      <trkpt lat="19.0805" lon="72.8804"><time>2026-05-20T08:01:30Z</time></trkpt>
+      <trkpt lat="19.0810" lon="72.8807"><time>2026-05-20T08:01:40Z</time></trkpt>
+      <trkpt lat="19.0815" lon="72.8810"><time>2026-05-20T08:01:50Z</time></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

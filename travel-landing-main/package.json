@@ -1,0 +1,21 @@
+{
+  "name": "mileo-landing",
+  "version": "2.0.0",
+  "description": "Mileo — your life, made visible through exploration",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["mileo", "exploration", "travel", "landing"],
+  "author": "Mileo",
+  "license": "MIT",
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "three": "^0.166.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10"
+  }
+}

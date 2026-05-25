@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mileo — Your life, made visible through exploration</title>
+  <meta name="description" content="Automatically map your journeys, uncover the places you've explored, and turn your life into a visual story." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/assets/index-BenBDdHY.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B2VZ3ZFH.css">
+</head>
+<body>
+
+  <!-- Ambient star/nebula background (deepest parallax layer) -->
+  <div class="ambient-bg" data-speed="0.4" aria-hidden="true">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+  </div>
+
+  <!-- Film grain overlay -->
+  <svg class="grain" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)" />
+  </svg>
+
+  <!-- Scanline overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <span class="nav-dot"></span>
+        Mileo
+      </a>
+      <div class="nav-links">
+        <a href="#problem">Product</a>
+        <a href="#wrapped">Wrapped</a>
+        <a href="#lifemap">Life Map</a>
+        <a href="#cta">Pricing</a>
+      </div>
+      <a href="#cta" class="nav-cta">Get Early Access</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero-globe" id="hero-globe" data-speed="0.75"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span class="badge-text">EXPLORATION TRACKING · BETA 2026</span>
+      </div>
+      <h1 class="hero-headline">
+        <span class="hl-line">
+          <span class="word">Track,</span>
+          <span class="word">complete,</span>
+        </span>
+        <span class="hl-line">
+          <span class="word">and</span>
+          <span class="word">relive</span>
+        </span>
+        <span class="hl-line">
+          <span class="word">your</span>
+          <span class="word grad">world.</span>
+        </span>
+      </h1>
+      <p class="hero-sub">
+        Mileo automatically maps your journeys, uncovers the places you've explored, and turns your life into a visual story of progression and memories.
+      </p>
+      <div class="hero-actions">
+        <a href="#cta" class="cta-btn">
+          <span>Claim Early Explorer Access</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12m-5-5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#problem" class="hero-secondary">
+          <span>See how it works</span>
+          <span class="arrow">↓</span>
+        </a>
+      </div>
+
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat-pill">
+          <span class="pill-dot"></span>
+          <span>68% of Chennai explored</span>
+        </div>
+        <div class="stat-pill">
+          <span class="pill-dot amber"></span>
+          <span>412 roads uncovered</span>
+        </div>
+        <div class="stat-pill">
+          <span class="pill-dot"></span>
+          <span>3 new discoveries today</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <span>Scroll to explore</span>
+      <div class="chevron"></div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 1 — PROBLEM ────────────────────── -->
+  <section class="section problem" id="problem">
+    <div class="section-inner">
+      <div class="problem-text">
+        <span class="eyebrow">THE INVISIBLE MAP</span>
+        <h2 class="section-headline">
+          How much of your world<br/>have you actually explored?
+        </h2>
+        <p class="section-sub">Most people explore less than 12% of their own city in their entire lifetime.</p>
+      </div>
+      <div class="city-map-wrap" data-speed="1.05">
+        <svg class="city-map" id="city-map" viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+        <div class="city-overlay-corner">CHENNAI · 13.08° N · 80.27° E</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 2 — PROGRESSION ────────────────── -->
+  <section class="section progression" id="progression">
+    <div class="section-inner">
+      <div class="progression-content">
+        <span class="eyebrow">PROGRESSION</span>
+        <h2 class="section-headline">Your city.<br/>Being completed.</h2>
+        <p class="section-sub" style="margin-bottom:48px;">
+          Every street you walk becomes part of your map. Every district lights up the moment you finish it.
+        </p>
+        <div class="counter-stats" id="counter-stats">
+          <div class="counter-stat">
+            <div class="counter-row">
+              <span class="counter-num" data-target="68">0</span><span class="counter-suffix">%</span>
+            </div>
+            <span class="counter-label">of Chennai explored</span>
+          </div>
+          <div class="counter-stat">
+            <div class="counter-row">
+              <span class="counter-num" data-target="412">0</span>
+            </div>
+            <span class="counter-label">roads uncovered</span>
+          </div>
+          <div class="counter-stat">
+            <div class="counter-row">
+              <span class="counter-num" data-target="23">0</span>
+            </div>
+            <span class="counter-label">hidden places</span>
+          </div>
+          <div class="counter-stat">
+            <div class="counter-row">
+              <span class="counter-num" data-target="6">0</span>
+            </div>
+            <span class="counter-label">districts completed</span>
+          </div>
+        </div>
+      </div>
+      <div class="progression-visual" data-speed="1.1">
+        <div class="districts-grid" id="districts-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 3 — MICRO ───────────────────────── -->
+  <section class="section micro" id="micro">
+    <div class="section-inner">
+      <div class="micro-visual" data-speed="1.05">
+        <div class="iso-scene">
+          <div class="iso-grid" id="iso-grid"></div>
+          <svg class="micro-path" id="micro-path" viewBox="0 0 400 300" aria-hidden="true"></svg>
+        </div>
+        <div class="discovery-cards" id="discovery-cards">
+          <div class="disc-card glass-card">
+            <span class="disc-icon">☕</span>
+            <div>
+              <div class="disc-title">Hidden Café</div>
+              <div class="disc-meta">200m away · Just opened</div>
+            </div>
+          </div>
+          <div class="disc-card disc-success">
+            <span class="disc-icon">✓</span>
+            <div>
+              <div class="disc-title">New Street Unlocked!</div>
+              <div class="disc-meta">+1.2 km to your map</div>
+            </div>
+          </div>
+          <div class="disc-card glass-card">
+            <span class="disc-icon">◈</span>
+            <div>
+              <div class="disc-title">3 Discoveries Today</div>
+              <div class="disc-meta">Tap to view</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="micro-content">
+        <span class="eyebrow">DAILY EXPLORATION</span>
+        <h2 class="section-headline">You don't need a vacation<br/>to explore.</h2>
+        <p class="section-sub">
+          The 2 km walk to your favourite café. The detour through an unfamiliar street. Mileo tracks every step — and turns ordinary days into discovery.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 4 — MEMORY ───────────────────────── -->
+  <section class="section memory" id="memory">
+    <div class="section-inner">
+      <div class="memory-content">
+        <span class="eyebrow">MEMORY REPLAY</span>
+        <h2 class="section-headline">Every journey,<br/>perfectly remembered.</h2>
+        <p class="section-sub">
+          Scrub through time. Watch a trip unfold on the map again — every turn, every stop, every photo, exactly where it happened.
+        </p>
+      </div>
+      <div class="memory-visual" data-speed="1.1">
+        <div class="terrain-map" id="terrain-map">
+          <svg class="memory-route" id="memory-route" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          <div class="photo-pins" id="photo-pins">
+            <div class="photo-pin" style="--rot:-3deg">
+              <div class="pin-img" data-tone="warm"></div>
+              <div class="pin-cap">Day 1</div>
+            </div>
+            <div class="photo-pin" style="--rot:2deg">
+              <div class="pin-img" data-tone="cool"></div>
+              <div class="pin-cap">Day 3</div>
+            </div>
+            <div class="photo-pin" style="--rot:-1deg">
+              <div class="pin-img" data-tone="dusk"></div>
+              <div class="pin-cap">Day 5</div>
+            </div>
+          </div>
+          <div class="timeline-markers" id="timeline-markers">
+            <span class="tl-marker">March 12 · 14 km</span>
+            <span class="tl-marker">March 15 · 8 km</span>
+            <span class="tl-marker">March 18 · 22 km</span>
+          </div>
+          <div class="terrain-corner">EL. 2,340 m · 12°34′N 78°45′E</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 5 — MILEO WRAPPED ────────────────── -->
+  <section class="section wrapped" id="wrapped">
+    <div class="section-inner">
+      <span class="eyebrow center">YEAR IN REVIEW</span>
+      <h2 class="section-headline wrapped-title">2026 Mileo Wrapped</h2>
+      <p class="section-sub center" style="margin: 0 auto 64px;">
+        At the end of every year, Mileo turns your data into a story worth sharing.
+      </p>
+      <div class="wrapped-cards" id="wrapped-cards">
+        <div class="wrapped-card card-left">
+          <div class="wc-header">
+            <span class="wc-tag">01</span>
+            Monthly Recap
+          </div>
+          <div class="wc-bars" id="wc-bars"></div>
+        </div>
+        <div class="wrapped-card card-center">
+          <div class="wc-header">
+            <span class="wc-tag">02</span>
+            2026 Wrapped
+          </div>
+          <div class="wc-username">@jayavarsan</div>
+          <div class="wc-heatmap" id="wc-heatmap"></div>
+          <div class="wc-stats">
+            <div class="wcs"><span class="wcs-val">1,247</span><span class="wcs-label">km explored</span></div>
+            <div class="wcs"><span class="wcs-val">12</span><span class="wcs-label">cities visited</span></div>
+            <div class="wcs"><span class="wcs-val">89</span><span class="wcs-label">memories</span></div>
+            <div class="wcs"><span class="wcs-val">412</span><span class="wcs-label">roads uncovered</span></div>
+          </div>
+        </div>
+        <div class="wrapped-card card-right">
+          <div class="wc-header">
+            <span class="wc-tag">03</span>
+            Top Cities
+          </div>
+          <div class="wc-cities" id="wc-cities"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 6 — LIFE MAP ────────────────────── -->
+  <section class="section lifemap" id="lifemap">
+    <div class="section-inner">
+      <div class="lifemap-content">
+        <span class="eyebrow center">YOUR LIFE MAP</span>
+        <h2 class="section-headline">This isn't just a travel app.</h2>
+        <p class="section-sub center" style="font-size:20px; margin: 16px auto 56px;">
+          It's a visual archive of your life.
+        </p>
+      </div>
+      <div class="lifemap-visual" id="lifemap-visual" data-speed="1.05">
+        <canvas id="lifemap-canvas" aria-hidden="true"></canvas>
+        <div class="lifemap-stats">
+          <div class="lms"><span class="lms-num">42</span><span class="lms-label">countries</span></div>
+          <div class="lms"><span class="lms-num">189</span><span class="lms-label">cities</span></div>
+          <div class="lms"><span class="lms-num">∞</span><span class="lms-label">memories</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FINAL CTA ─────────────────────────────── -->
+  <section class="section cta-section" id="cta">
+    <div class="cta-bg" aria-hidden="true"></div>
+    <div class="cta-inner">
+      <span class="eyebrow center">START NOW</span>
+      <h2 class="cta-headline">
+        Start uncovering<br/><span class="grad">your world.</span>
+      </h2>
+      <p class="cta-sub">Join thousands of explorers already mapping their lives with Mileo.</p>
+      <a href="#" class="cta-btn cta-final">
+        <span>Claim Early Explorer Access</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12m-5-5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="cta-note">No credit card required · Available on iOS &amp; Android</p>
+
+      <div class="cta-badges">
+        <div class="cta-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          App Store
+        </div>
+        <div class="cta-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.07c-.4-.27-.66-.74-.66-1.32V2.25c0-.58.26-1.05.66-1.32l11.4 11.07L3.18 23.07zM16.81 13.55l2.43 1.4-13.55 7.8 11.12-9.2zm-11.12-12.34l13.55 7.8-2.43 1.4L5.69 1.21zm15.86 9.04c.71.41.93 1.13.51 1.84a1.42 1.42 0 0 1-.51.51l-2.92 1.68-2.91-2.83 2.91-2.83 2.92 1.63z"/></svg>
+          Google Play
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="nav-brand"><span class="nav-dot"></span>Mileo</span>
+        <span class="footer-copy">&copy; 2026 Mileo. Mapping lives, one street at a time.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Support</a>
+        <a href="#">Press</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

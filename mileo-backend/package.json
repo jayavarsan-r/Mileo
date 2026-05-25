@@ -1,0 +1,60 @@
+{
+  "name": "roadclaim-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RoadClaim backend — ride-tracking and territorial conquest for riders in India",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start:prod": "node dist/server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:migrate:dev": "prisma migrate dev",
+    "seed:boundaries": "tsx scripts/seed-boundaries.ts",
+    "seed:iconic": "tsx scripts/seed-iconic.ts",
+    "compute:roads": "tsx scripts/compute-road-totals.ts",
+    "rebuild:stats": "tsx scripts/rebuild-stats.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint:types": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "@sentry/node": "^8.40.0",
+    "@supabase/supabase-js": "^2.46.1",
+    "@types/ws": "^8.18.1",
+    "axios": "^1.7.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "exifr": "^7.1.3",
+    "express": "^4.21.1",
+    "express-rate-limit": "^7.4.1",
+    "fast-xml-parser": "^4.5.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.13.1",
+    "pg-boss": "^10.1.6",
+    "pino": "^9.5.0",
+    "pino-http": "^10.3.0",
+    "posthog-node": "^4.2.2",
+    "sharp": "^0.33.5",
+    "ws": "^8.20.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^20.17.6",
+    "@types/pg": "^8.11.10",
+    "prisma": "^5.22.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.5"
+  }
+}

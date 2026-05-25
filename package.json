@@ -1,0 +1,12 @@
+{
+  "name": "mileo",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,magenta \"npm --prefix mileo-backend run dev\" \"pnpm --dir mileo-frotend dev\"",
+    "install:all": "npm --prefix mileo-backend install && pnpm --dir mileo-frotend install",
+    "build": "pnpm --dir mileo-frotend build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

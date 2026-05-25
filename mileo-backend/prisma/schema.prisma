@@ -1,0 +1,304 @@
+// RoadClaim Prisma schema
+// PostGIS columns are declared as Unsupported() and managed via raw SQL migrations.
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  directUrl  = env("DIRECT_URL")
+  extensions = [postgis]
+}
+
+model Profile {
+  id              String   @id @db.Uuid
+  username        String   @unique @db.Text
+  displayName     String   @map("display_name") @db.Text
+  homeCity        String?  @map("home_city") @db.Text
+  homeStateId     Int?     @map("home_state_id")
+  conquestColor   String   @default("#FF6B35") @map("conquest_color") @db.Text
+  vehicleTypes    String[] @map("vehicle_types") @db.Text
+  excitements     String[] @default([]) @map("excitements") @db.Text
+  bio             String?  @db.Text
+  avatarUrl       String?  @map("avatar_url") @db.Text
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  homeState         IndianState?            @relation(fields: [homeStateId], references: [id])
+  rides             Ride[]
+  photos            RidePhoto[]
+  ridenSegments     UserRiddenSegment[]
+  claimedDistricts  UserClaimedDistrict[]
+  claimedStates     UserClaimedState[]
+  coverageStats     UserCoverageStats?
+  stravaConnection  StravaConnection?
+  feedItems         ActivityFeed[]
+
+  @@map("profiles")
+}
+
+model Ride {
+  id                String                @id @default(uuid()) @db.Uuid
+  userId            String                @map("user_id") @db.Uuid
+  source            String                @db.Text
+  externalId        String?               @map("external_id") @db.Text
+  startedAt         DateTime              @map("started_at") @db.Timestamptz
+  endedAt           DateTime              @map("ended_at") @db.Timestamptz
+  distanceMeters    Decimal               @map("distance_meters") @db.Decimal(12, 2)
+  durationSeconds   Int                   @map("duration_seconds")
+  movingSeconds     Int                   @map("moving_seconds")
+  maxSpeedKmh       Decimal?              @map("max_speed_kmh") @db.Decimal(6, 2)
+  avgSpeedKmh       Decimal?              @map("avg_speed_kmh") @db.Decimal(6, 2)
+  elevationGainM    Decimal?              @map("elevation_gain_m") @db.Decimal(8, 2)
+  elevationLossM    Decimal?              @map("elevation_loss_m") @db.Decimal(8, 2)
+  vehicleType       String                @map("vehicle_type") @db.Text
+  // PostGIS geometry columns — managed via raw SQL migration
+  trackGeom         Unsupported("geography(LineString, 4326)")? @map("track_geom")
+  trackSimplified   Unsupported("geography(LineString, 4326)")? @map("track_simplified")
+  bounds            Unsupported("geography(Polygon, 4326)")?    @map("bounds")
+  weather           Json?
+  processingStatus  String                @default("pending") @map("processing_status") @db.Text
+  processingError   String?               @map("processing_error") @db.Text
+  deletedAt         DateTime?             @map("deleted_at") @db.Timestamptz
+  createdAt         DateTime              @default(now()) @map("created_at") @db.Timestamptz
+
+  user      Profile               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  photos    RidePhoto[]
+  firstRideDistricts UserClaimedDistrict[]
+  firstRideStates    UserClaimedState[]
+  firstSegments     UserRiddenSegment[]
+
+  @@unique([userId, source, externalId], map: "rides_user_source_external_uq")
+  @@index([userId, startedAt(sort: Desc)], map: "rides_user_started_idx")
+  @@map("rides")
+}
+
+model RidePhoto {
+  id            String   @id @default(uuid()) @db.Uuid
+  rideId        String   @map("ride_id") @db.Uuid
+  userId        String   @map("user_id") @db.Uuid
+  storagePath   String   @map("storage_path") @db.Text
+  thumbPath     String?  @map("thumb_path") @db.Text
+  takenAt       DateTime @map("taken_at") @db.Timestamptz
+  location      Unsupported("geography(Point, 4326)")? @map("location")
+  sequenceIndex Int      @map("sequence_index")
+  width         Int
+  height        Int
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  ride Ride    @relation(fields: [rideId], references: [id], onDelete: Cascade)
+  user Profile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([rideId, sequenceIndex], map: "ride_photos_ride_idx")
+  @@map("ride_photos")
+}
+
+model IndianState {
+  id           Int      @id @default(autoincrement())
+  name         String   @db.Text
+  isoCode      String   @unique @map("iso_code") @db.Text
+  geom         Unsupported("geography(MultiPolygon, 4326)")?
+  totalRoadKm  Decimal? @map("total_road_km") @db.Decimal(12, 2)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  districts        IndianDistrict[]
+  homeProfiles     Profile[]
+  claimedByUsers   UserClaimedState[]
+  feedItems        ActivityFeed[]
+  userSegments     UserRiddenSegment[]
+
+  @@map("indian_states")
+}
+
+model IndianDistrict {
+  id           Int      @id @default(autoincrement())
+  stateId      Int      @map("state_id")
+  name         String   @db.Text
+  geom         Unsupported("geography(MultiPolygon, 4326)")?
+  totalRoadKm  Decimal? @map("total_road_km") @db.Decimal(12, 2)
+  totalClaims  Int      @default(0) @map("total_claims")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  state          IndianState           @relation(fields: [stateId], references: [id])
+  userSegments   UserRiddenSegment[]
+  claimedByUsers UserClaimedDistrict[]
+
+  @@unique([stateId, name], map: "indian_districts_state_name_uq")
+  @@map("indian_districts")
+}
+
+model UserRiddenSegment {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @map("user_id") @db.Uuid
+  osmWayId        BigInt   @map("osm_way_id")
+  districtId      Int?     @map("district_id")
+  stateId         Int?     @map("state_id")
+  geom            Unsupported("geography(LineString, 4326)")?
+  lengthMeters    Decimal  @map("length_meters") @db.Decimal(12, 2)
+  firstRiddenAt   DateTime @map("first_ridden_at") @db.Timestamptz
+  firstRideId     String   @map("first_ride_id") @db.Uuid
+  rideCount       Int      @default(1) @map("ride_count")
+  roadClass       String?  @map("road_class") @db.Text
+
+  user      Profile          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  district  IndianDistrict?  @relation(fields: [districtId], references: [id])
+  state     IndianState?     @relation(fields: [stateId], references: [id])
+  firstRide Ride             @relation(fields: [firstRideId], references: [id])
+
+  @@unique([userId, osmWayId], map: "user_ridden_segments_user_way_uq")
+  @@index([userId], map: "user_ridden_segments_user_idx")
+  @@index([userId, districtId], map: "user_ridden_segments_district_idx")
+  @@map("user_ridden_segments")
+}
+
+model UserClaimedDistrict {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @map("user_id") @db.Uuid
+  districtId      Int      @map("district_id")
+  firstClaimedAt  DateTime @map("first_claimed_at") @db.Timestamptz
+  firstRideId     String   @map("first_ride_id") @db.Uuid
+  rarityAtClaim   String   @map("rarity_at_claim") @db.Text
+
+  user      Profile        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  district  IndianDistrict @relation(fields: [districtId], references: [id])
+  firstRide Ride           @relation(fields: [firstRideId], references: [id])
+
+  @@unique([userId, districtId], map: "user_claimed_districts_user_district_uq")
+  @@index([userId], map: "user_claimed_districts_user_idx")
+  @@map("user_claimed_districts")
+}
+
+model UserClaimedState {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @map("user_id") @db.Uuid
+  stateId         Int      @map("state_id")
+  firstClaimedAt  DateTime @map("first_claimed_at") @db.Timestamptz
+  firstRideId     String   @map("first_ride_id") @db.Uuid
+  rarityAtClaim   String   @map("rarity_at_claim") @db.Text
+
+  user      Profile     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  state     IndianState @relation(fields: [stateId], references: [id])
+  firstRide Ride        @relation(fields: [firstRideId], references: [id])
+
+  @@unique([userId, stateId], map: "user_claimed_states_user_state_uq")
+  @@map("user_claimed_states")
+}
+
+model UserCoverageStats {
+  userId             String   @id @map("user_id") @db.Uuid
+  totalRoadMeters    Decimal  @default(0) @map("total_road_meters") @db.Decimal(14, 2)
+  totalRides         Int      @default(0) @map("total_rides")
+  districtsClaimed   Int      @default(0) @map("districts_claimed")
+  statesClaimed      Int      @default(0) @map("states_claimed")
+  unchartedClaims    Int      @default(0) @map("uncharted_claims")
+  rareClaims         Int      @default(0) @map("rare_claims")
+  coverageScore      Int      @default(0) @map("coverage_score")
+  lastCalculatedAt   DateTime @updatedAt @map("last_calculated_at") @db.Timestamptz
+
+  user Profile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_coverage_stats")
+}
+
+model StravaConnection {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @unique @map("user_id") @db.Uuid
+  athleteId       BigInt    @map("athlete_id")
+  accessToken     String    @map("access_token") @db.Text
+  refreshToken    String    @map("refresh_token") @db.Text
+  tokenExpiresAt  DateTime  @map("token_expires_at") @db.Timestamptz
+  lastSyncedAt    DateTime? @map("last_synced_at") @db.Timestamptz
+  totalImported   Int       @default(0) @map("total_imported")
+  syncStatus      String    @default("idle") @map("sync_status") @db.Text
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  user Profile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("strava_connections")
+}
+
+model ActivityFeed {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  actionType  String   @map("action_type") @db.Text
+  metadata    Json
+  stateId     Int?     @map("state_id")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  user  Profile      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  state IndianState? @relation(fields: [stateId], references: [id])
+
+  @@index([stateId, createdAt(sort: Desc)], map: "activity_feed_state_created_idx")
+  @@map("activity_feed")
+}
+
+model IconicRoute {
+  id                String   @id @default(uuid()) @db.Uuid
+  slug              String   @unique @db.Text
+  name              String   @db.Text
+  description       String?  @db.Text
+  totalDistanceKm   Decimal  @default(0) @map("total_distance_km") @db.Decimal(10, 2)
+  coverImageUrl     String?  @map("cover_image_url") @db.Text
+  difficulty        String   @default("moderate") @db.Text
+  region            String   @default("India") @db.Text
+  geom              Unsupported("geography(LineString, 4326)")?
+  completionsCount  Int      @default(0) @map("completions_count")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  segments IconicRouteSegment[]
+
+  @@map("iconic_routes")
+}
+
+model IconicRouteSegment {
+  id             String  @id @default(uuid()) @db.Uuid
+  routeId        String  @map("route_id") @db.Uuid
+  sequenceIndex  Int     @map("sequence_index")
+  fromName       String  @map("from_name") @db.Text
+  toName         String  @map("to_name") @db.Text
+  fromLat        Float?  @map("from_lat")
+  fromLng        Float?  @map("from_lng")
+  toLat          Float?  @map("to_lat")
+  toLng          Float?  @map("to_lng")
+  distanceKm     Decimal @map("distance_km") @db.Decimal(10, 2)
+  geom           Unsupported("geography(LineString, 4326)")?
+
+  route IconicRoute @relation(fields: [routeId], references: [id], onDelete: Cascade)
+
+  @@unique([routeId, sequenceIndex])
+  @@map("iconic_route_segments")
+}
+
+model IconicPlace {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @db.Text
+  area        String?  @db.Text
+  type        String   @default("town") @db.Text
+  lat         Float
+  lng         Float
+  imageUrl    String?  @map("image_url") @db.Text
+  districtId  Int?     @map("district_id")
+  location    Unsupported("geography(Point, 4326)")?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@map("iconic_places")
+}
+
+model Reel {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @map("user_id") @db.Uuid
+  rideId        String   @unique @map("ride_id") @db.Uuid
+  title         String   @db.Text
+  dateLabel     String   @map("date_label") @db.Text
+  status        String   @default("completed") @db.Text
+  thumbnailUrl  String?  @map("thumbnail_url") @db.Text
+  routeSummary  String?  @map("route_summary") @db.Text
+  shareToken    String   @unique @map("share_token") @db.Text
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("reels")
+}
